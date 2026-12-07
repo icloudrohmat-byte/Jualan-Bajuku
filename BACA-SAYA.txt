@@ -1,0 +1,40 @@
+DASHBOARD USAHA BAJU ANAK (SHAFIULLA COLLECTION) - PAKET PWA
+
+ISI PAKET
+index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png
+Semua file harus berada di satu folder yang sama.
+
+CARA PASANG DI ANDROID
+1. Upload semua file ke hosting HTTPS, mis. GitHub Pages:
+   - buat repository baru (mis. baju-anak), upload semua file
+   - Settings > Pages > pilih branch main > Save
+   - alamat: https://USERNAME.github.io/baju-anak/
+2. Buka alamat itu di Chrome Android.
+3. Menu titik tiga > "Tambahkan ke layar utama" / "Instal aplikasi".
+4. Ikon Shafiulla muncul di layar utama, terbuka layar penuh, dan bisa dipakai offline.
+
+PENYIMPANAN DATA (INDEXEDDB)
+- Data tersimpan di database IndexedDB browser perangkat.
+- Jika sebelumnya memakai versi lama (localStorage), data otomatis dipindahkan
+  saat aplikasi dibuka pertama kali. Data lama tidak dihapus.
+- Pakai alamat (domain) yang sama seperti sebelumnya agar data lama terbaca.
+- Muncul "Tersimpan" setiap data berhasil disimpan.
+
+FITUR
+- Semua tabel punya filter di header kolom (seperti Excel): Pembelian, Penjualan,
+  Biaya, Stok, Kas, dan Laporan. Kolom tanggal dikelompokkan Tahun > Bulan > Tanggal.
+- Kartu ringkasan di atas tabel ikut berubah mengikuti filter.
+- Laporan > Detail per Bulan: penjualan, HPP, laba, biaya, pembelian, arus kas, saldo kas.
+- Channel penjualan yang tidak dipilih otomatis "Toko / Offline".
+
+CADANGAN DATA
+Buka menu Laporan > Kelola Data > "Ekspor cadangan" secara rutin, simpan file .json
+di tempat aman. "Impor cadangan" mengembalikan data. Wajib dilakukan sebelum
+menghapus data browser atau mengganti HP.
+
+UPDATE VERSI
+Jika mengganti file di hosting, naikkan angka versi cache di sw.js
+(baris pertama, mis. baju-anak-v5 jadi baju-anak-v6) agar perangkat memuat versi baru.
+
+MEMBUAT FILE APK (opsional)
+Setelah alamat HTTPS aktif, masukkan alamatnya di pwabuilder.com > Package for stores > Android.
